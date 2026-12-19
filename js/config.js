@@ -1,5 +1,5 @@
 
-const MENU_IMAGES = true; 
+const MENU_IMAGES = false; 
 const SITE_IMAGES = {
  "logo": "assets/brand/logo.jpg",
  "mark": "assets/brand/mark.jpg",
