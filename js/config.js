@@ -1,26 +1,22 @@
-/* Polli Broaster y Arroz — configuración central.
-   Imágenes: cambia solo las rutas de SITE_IMAGES y de cada producto (image).
-   Si una imagen no existe se muestra un placeholder con el nombre de la categoría. */
-/* false = el menú va solo con texto; true = muestra la foto de cada producto (ruta en su propiedad image) */
+
 const MENU_IMAGES = false;
 const SITE_IMAGES = {
  "logo": "assets/brand/logo.jpg",
  "mark": "assets/brand/mark.jpg",
  "hero": {
-  "desktop": "assets/hero/hero-main.svg",
-  "mobile": "assets/hero/hero-main.svg"
+  "desktop": "assets/hero/hero-main.webp",
+  "mobile": "assets/hero/hero-main.webp"
  },
  "categories": {
-  "broaster": "assets/categories/broaster.svg",
-  "combos": "assets/categories/combos.svg",
-  "porciones": "assets/categories/porciones.svg",
-  "arroces": "assets/categories/arroces.svg",
-  "cafes": "assets/categories/cafes.svg",
-  "bebidas": "assets/categories/bebidas.svg"
+  "broaster": "assets/categories/broaster.webp",
+  "combos": "assets/categories/combos.webp",
+  "porciones": "assets/categories/porciones.webp",
+  "arroces": "assets/categories/arroces.webp",
+  "cafes": "assets/categories/cafes.webp",
+  "bebidas": "assets/categories/bebidas.webp"
  },
  "gallery": []
 };
-/* Galería: agrega objetos { src: "assets/gallery/local-01.webp", alt: "Descripción" } */
 
 const SITE = {
 settings: {
