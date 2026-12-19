@@ -17,7 +17,7 @@ button,a,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:
 .w{max-width:var(--max);margin:auto;padding-inline:var(--s4)}
 /* imágenes con placeholder */
 .im{position:relative;display:block;overflow:hidden;background:var(--alt)}
-.im img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.im.ok img{opacity:1}
+.im img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
 .im::after{content:attr(data-l);position:absolute;inset:0;display:grid;place-items:center;padding:var(--s2);text-align:center;font:600 18px var(--f-d);letter-spacing:.06em;text-transform:uppercase;color:#b3aa9b}.im.ok::after{display:none}
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:var(--bd)}
