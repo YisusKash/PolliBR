@@ -94,23 +94,3 @@ $('#sq').oninput=e=>{qy=e.target.value.trim();menu()};
 $('#hp').onclick=()=>lines().length?openCart():go('menu');
 ['fn','fp','fa'].forEach(i=>{try{$('#'+i).value=localStorage.getItem('pb2_'+i)||''}catch(e){}$('#'+i).oninput=()=>{try{localStorage.setItem('pb2_'+i,$('#'+i).value)}catch(e){}}});
 menu();paint();
-{e.preventDefault();closeAll();go(n.dataset.go)}
- else if(n=q('[data-oc]'))openCart();
- else if(n=q('[data-s]'))step(+n.dataset.s);
- else if(n=q('[data-m]'))chg(n.dataset.m,+n.dataset.d);
- else if(n=q('[data-t]')){cat=n.dataset.t;menu()}
- else if(n=q('[data-c]')){cat='all';qy='';$('#sq').value='';menu();go('cat-'+n.dataset.c)}
- else if(n=q('[data-a]')){const p=PM[n.dataset.a];p.vars?openP(p.id):add(p.id,-1)}
- else if(n=q('[data-vi]')){vi=+n.dataset.vi;$$('.vr').forEach((b,i)=>{b.classList.toggle('on',i===vi);b.setAttribute('aria-checked',i===vi)});$('#ma').disabled=false;$('#vh').hidden=true;mprice()}
- else if(n=q('[data-q]')){qn=Math.max(1,Math.min(20,qn+ +n.dataset.q));$('#qn').textContent=qn;mprice()}
- else if(q('#ma')){add(cur.id,cur.vars?vi:-1,qn);closeAll()}
- else if(q('#vc')){cart={};save();paint()}
- else if(n=q('[data-g]'))openG(+n.dataset.g);
- else if(n=q('[data-p]'))openP(n.dataset.p);
-});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.p)openP(e.target.dataset.p);if(e.key==='Escape')closeAll()});
-document.addEventListener('change',e=>{if(e.target.name==='dl')$('#fw').hidden=!dsel().addr});
-$('#sq').oninput=e=>{qy=e.target.value.trim();menu()};
-$('#hp').onclick=()=>lines().length?openCart():go('menu');
-['fn','fp','fa'].forEach(i=>{try{$('#'+i).value=localStorage.getItem('pb2_'+i)||''}catch(e){}$('#'+i).oninput=()=>{try{localStorage.setItem('pb2_'+i,$('#'+i).value)}catch(e){}}});
-menu();paint();
