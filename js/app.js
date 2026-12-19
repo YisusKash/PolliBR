@@ -24,7 +24,7 @@ function menu(){
  const h=CATS.filter(c=>cat==='all'||c.id===cat).map(c=>{const L=P.filter(p=>p.category===c.id&&(!qy||norm(p.name+' '+p.description).includes(norm(qy))));return L.length?'<div class="cg" id="cat-'+c.id+'"><h3>'+esc(c.name)+'</h3>'+(c.description?'<p class="cd">'+esc(c.description)+'</p>':'')+'<div class="pl">'+L.map(p=>card(p)).join('')+'</div></div>':''}).join('');
  $('#plist').innerHTML=h||'<p class="empty">No encontramos productos con esa búsqueda. Prueba con otra palabra.</p>';
 }
-$('#cats').innerHTML=CATS.map((c,i)=>'<button class="cc'+(i?'':' big')+'" data-c="'+c.id+'">'+im(II.categories[c.id],c.name,'ci',c.name)+'<span class="cl"><b>'+esc(c.name)+'</b>'+(c.description?'<small>'+esc(c.description)+'</small>':'')+'</span></button>').join('');
+$('#cats').innerHTML=CATS.map((c,i)=>'<button class="cc'+(i?'':' big')+'" data-c="'+c.id+'">'+im(II.categories[c.id],c.name,'cim',c.name)+'<span class="cl"><b>'+esc(c.name)+'</b>'+(c.description?'<small>'+esc(c.description)+'</small>':'')+'</span></button>').join('');
 const F=P.filter(p=>p.featured);$('#feat').innerHTML=F.map(p=>card(p,1)).join('');$('#fs').hidden=!F.length;
 $('#ab').textContent=ST.about;$('#fd').textContent=ST.about;$('#yr').textContent=new Date().getFullYear();
 const G=II.gallery||[];$('#gal').innerHTML=G.map((g,i)=>'<button class="gi" data-g="'+i+'" aria-label="Ampliar foto: '+esc(g.alt||'')+'">'+im(g.src,g.alt||'','gm',g.alt||'')+'</button>').join('');$('#gs').hidden=!G.length;
@@ -75,6 +75,26 @@ document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let n;
  if(e.target.classList.contains('ov')||q('[data-x]'))closeAll();
  else if(n=q('[data-go]')){e.preventDefault();closeAll();go(n.dataset.go)}
+ else if(n=q('[data-oc]'))openCart();
+ else if(n=q('[data-s]'))step(+n.dataset.s);
+ else if(n=q('[data-m]'))chg(n.dataset.m,+n.dataset.d);
+ else if(n=q('[data-t]')){cat=n.dataset.t;menu()}
+ else if(n=q('[data-c]')){cat='all';qy='';$('#sq').value='';menu();go('cat-'+n.dataset.c)}
+ else if(n=q('[data-a]')){const p=PM[n.dataset.a];p.vars?openP(p.id):add(p.id,-1)}
+ else if(n=q('[data-vi]')){vi=+n.dataset.vi;$$('.vr').forEach((b,i)=>{b.classList.toggle('on',i===vi);b.setAttribute('aria-checked',i===vi)});$('#ma').disabled=false;$('#vh').hidden=true;mprice()}
+ else if(n=q('[data-q]')){qn=Math.max(1,Math.min(20,qn+ +n.dataset.q));$('#qn').textContent=qn;mprice()}
+ else if(q('#ma')){add(cur.id,cur.vars?vi:-1,qn);closeAll()}
+ else if(q('#vc')){cart={};save();paint()}
+ else if(n=q('[data-g]'))openG(+n.dataset.g);
+ else if(n=q('[data-p]'))openP(n.dataset.p);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.p)openP(e.target.dataset.p);if(e.key==='Escape')closeAll()});
+document.addEventListener('change',e=>{if(e.target.name==='dl')$('#fw').hidden=!dsel().addr});
+$('#sq').oninput=e=>{qy=e.target.value.trim();menu()};
+$('#hp').onclick=()=>lines().length?openCart():go('menu');
+['fn','fp','fa'].forEach(i=>{try{$('#'+i).value=localStorage.getItem('pb2_'+i)||''}catch(e){}$('#'+i).oninput=()=>{try{localStorage.setItem('pb2_'+i,$('#'+i).value)}catch(e){}}});
+menu();paint();
+{e.preventDefault();closeAll();go(n.dataset.go)}
  else if(n=q('[data-oc]'))openCart();
  else if(n=q('[data-s]'))step(+n.dataset.s);
  else if(n=q('[data-m]'))chg(n.dataset.m,+n.dataset.d);
