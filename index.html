@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polli Broaster y Arroz | Pollo broaster, arroces y granizados de café</title>
+<meta name="description" content="Pollo broaster crujiente, arroces y granizados de café. Explora el menú y haz tu pedido por WhatsApp.">
+<meta property="og:title" content="Polli Broaster y Arroz">
+<meta property="og:description" content="El crujiente que te hace volver.">
+<meta name="theme-color" content="#F8F5EF">
+<link rel="icon" href="assets/brand/mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Saltar al menú</a>
+<header class="top"><div class="w hd">
+<a class="bl" href="#inicio" data-go="inicio"><img class="mk" id="lm" alt=""><span class="brand">Polli Broaster y Arroz</span></a>
+<nav class="nv" aria-label="Principal"><a href="#menu" data-go="menu">Menú</a><a href="#nosotros" data-go="nosotros">Nosotros</a><a href="#contacto" data-go="contacto">Contacto</a></nav>
+<button class="ct" data-oc aria-label="Abrir carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 8H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><b id="bn">0</b></button>
+</div></header>
+<main id="inicio">
+<section class="w hero">
+<div class="hx"><h1>El <em>crujiente</em> que te hace volver.</h1><p class="sb">Pollo broaster, arroces irresistibles y granizados para disfrutar cualquier momento.</p><div class="cta"><button class="bp" id="hp">Pedir ahora</button><button class="bg" data-go="menu">Explorar menú</button></div></div>
+<figure class="hm"><picture><source id="hd" media="(min-width:900px)"><img id="hi" alt="Pollo broaster dorado y crujiente con papa francesa" fetchpriority="high" width="960" height="500"></picture><span class="stk">Pide por WhatsApp</span></figure>
+</section>
+<section class="w sec" aria-labelledby="tc"><h2 id="tc">Elige tu antojo</h2><div class="cats" id="cats"></div></section>
+<section class="sec alt" id="fs"><div class="w"><h2>Los favoritos</h2><div class="pl" id="feat"></div></div></section>
+<section class="w sec" id="menu"><h2>Nuestro menú</h2><p class="lead">Encuentra tu próximo antojo.</p><div class="mt"><label class="sr" for="sq">Buscar productos</label><input id="sq" type="search" placeholder="Buscar en el menú" autocomplete="off"></div><div class="tabs" id="tabs" role="group" aria-label="Categorías"></div><div id="plist"></div></section>
+<section class="sec alt" id="nosotros"><div class="w"><h2>Nosotros</h2><p class="lead" id="ab"></p><div id="gs" hidden><h3>Galería</h3><div class="gal" id="gal"></div></div><div id="tms" hidden><h3>Lo que dicen quienes ya nos conocen</h3><div id="tm"></div></div></div></section>
+<section class="w sec" id="contacto"><h2>Contacto</h2><ul class="ci" id="ci"></ul></section>
+</main>
+<footer class="ft"><div class="w fg"><div><img class="lg" id="lf" alt="Polli Broaster y Arroz"><p id="fd"></p></div><nav aria-label="Pie de página"><b>Navegación</b><a href="#menu" data-go="menu">Menú</a><a href="#nosotros" data-go="nosotros">Nosotros</a><a href="#contacto" data-go="contacto">Contacto</a></nav><div><b>Contacto</b><div id="ftx"></div></div></div><div class="w cr">© <span id="yr"></span> Polli Broaster y Arroz. Todos los derechos reservados.</div></footer>
+<div class="ov" id="ov-c" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="cth">
+<div class="hh"><div><small class="stp" id="stp">Paso 1 de 3</small><h3 id="cth">Tu pedido</h3></div><button class="x" data-x aria-label="Cerrar">×</button></div>
+<div id="s1"><div id="cl"></div><div class="tot" id="t1"><span>Total</span><b id="ctt"></b></div><div class="rw"><button class="bg" id="vc">Vaciar</button><button class="bp" data-s="2" id="n1">Continuar con mi pedido</button></div></div>
+<div id="s2" hidden><label class="fl">Nombre<input id="fn" autocomplete="name" placeholder="Tu nombre"></label><label class="fl">Teléfono<input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tu número de contacto"></label><div class="fl">Modalidad de entrega<div id="dv"></div></div><label class="fl" id="fw">Dirección de entrega<input id="fa" autocomplete="street-address" placeholder="Dirección y barrio"></label><label class="fl">Observaciones (opcional)<textarea id="fo" rows="2" placeholder="Indicaciones para tu pedido"></textarea></label><div class="rw"><button class="bg" data-s="1">Volver</button><button class="bp" data-s="3">Revisar resumen</button></div></div>
+<div id="s3" hidden><div id="sm"></div><div class="tot"><span>Total</span><b id="st"></b></div><p class="pd" id="pay"></p><div class="rw"><button class="bg" data-s="2">Editar</button><a class="bp" id="wa" target="_blank" rel="noopener">Confirmar pedido</a></div></div>
+</div></div>
+<div class="ov" id="ov-p" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Detalle"><button class="x ab" data-x aria-label="Cerrar">×</button><div id="md"></div></div></div>
+<button class="bp fc" id="fc" data-oc hidden><span id="fcn"></span><span>Ver pedido <b id="fct"></b></span></button>
+<div id="ts" role="status"></div>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
